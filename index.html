@@ -20,7 +20,10 @@ a{color:inherit}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:1fr auto;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--pad) 12px;background:none}
 header{padding-right:clamp(14px,1.6vw,24px)}
 header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-36px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 25%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-.nm{font-size:15px;text-decoration:none}
+.nm{width:37px;align-self:center;line-height:0;color:var(--ink);transition:opacity .2s}
+.nm:hover{opacity:.5}
+.nm:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nm svg{display:block;width:22px;height:22px}
 .lf{display:flex;align-items:baseline;gap:clamp(24px,15vw,230px);min-width:0}
 .rt{display:flex;align-items:center;gap:10px;justify-self:end}
 .tg{background:none;border:0;padding:2px;cursor:pointer;line-height:0;color:var(--ink);transition:opacity .2s}
@@ -78,12 +81,17 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-36px;z-
 .dz{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;pointer-events:none}
 .sc{display:flex;justify-content:space-between;gap:16px;margin:10px 64px 0;font-size:14px;color:var(--mut)}
 @media(max-width:700px){.sli{inset:0 40px}.ar{width:40px}.sc{margin:10px 40px 0}.stg{aspect-ratio:4/5;max-height:70vh}}
+.pics{display:grid;justify-items:center;gap:clamp(40px,9vh,96px);padding:calc(env(safe-area-inset-top,0px) + 13vh) 16px 16vh;position:relative;overflow-x:clip}
+.pics .sl{width:min(100%,780px)}
+.pics .stg{max-height:62vh}
+.pic{width:calc(min(38vw,500px)*var(--f));aspect-ratio:var(--a)}
+.pic img{display:block;width:100%;height:100%}
 .gal{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(6,1fr);gap:clamp(12px,2vw,24px)}
 .gal figure{margin:0;grid-column:span var(--sp)}
-.fr{aspect-ratio:var(--ar);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.fr{aspect-ratio:var(--ar);overflow:hidden}
 figcaption{margin-top:8px;font-size:14px;font-weight:400;color:var(--mut)}
 .nx{display:block;margin-top:80px;padding-top:20px;border-top:1px solid var(--line);font-size:clamp(24px,4vw,52px);letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration:none}
-@media(max-width:700px){.stack{--b:74vw;--off:5vw}.gal figure{grid-column:span 6}}
+@media(max-width:700px){.stack{--b:74vw;--off:5vw}.pic{width:calc(72vw*var(--f))}.pics .stg{aspect-ratio:1}.gal figure{grid-column:span 6}}
 @media(prefers-reduced-motion:reduce){#view.in{animation:none}}
 body.drag,body.drag *{cursor:grabbing!important;user-select:none}
 </style>
@@ -92,7 +100,7 @@ body.drag,body.drag *{cursor:grabbing!important;user-select:none}
 <script>try{if(localStorage.getItem("mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
 <canvas id="g" aria-hidden="true"></canvas>
 <header>
-  <div class="lf"><a class="nm" id="hl" href="#/">Mario</a><time id="ck" aria-label="Date and time in Munich"><span id="dt"></span><span id="tm"></span></time></div>
+  <div class="lf"><a class="nm" id="hl" href="#/" aria-label="Back to overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><time id="ck" aria-label="Date and time in Munich"><span id="dt"></span><span id="tm"></span></time></div>
   <div class="rt"><button class="tg" id="md" type="button" role="switch" aria-label="Dark mode" aria-checked="false" aria-pressed="false"><span class="tr"><span class="kn"></span></span></button></div>
 </header>
 <main id="view"></main>
@@ -110,7 +118,16 @@ const meta=d=>d[1]+(d[2]?', '+d[2]:'');
 function home(){
  return `<section class="hero"><h1 class="sr">Mario, Architecture and Photography</h1></section><div class="stack">${D.map((d,i)=>{const m=IMG[i][0],a=m.w/m.h;return `<a class="pj" style="--a:${a};--f:${Math.sqrt(a/1.5).toFixed(4)}" href="#/p/${i}" aria-label="${d[0]}">${I(i,0)}</a>`;}).join('')}</div>`;
 }
+function pics(i){
+ const P=PRJ[i],AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 1.5v20.8L22.5 12z"/></svg>',M=IMG[i];
+ const body=P?P.secs.map(S=>{const ks=S.rows.flat();return `<section class="sl${S.d?' dr':''}" aria-roledescription="carousel" aria-label="${S.h}"><div class="stg"><div class="sli">${ks.map((k,j)=>`<img class="${j?'':'on'}" src="${M[k].u}" width="${M[k].w}" height="${M[k].h}" alt="${M[k].c}" loading="${j?'lazy':'eager'}">`).join('')}</div><button class="ar l" type="button" aria-label="Previous image">${AR}</button><button class="ar r" type="button" aria-label="Next image">${AR}</button></div><p class="sr"><span class="cp">${M[ks[0]].c}</span> <span class="cn" aria-live="polite">1 / ${ks.length}</span></p></section>`;}).join('')
+  :M.map((m,k)=>`<div class="pic" style="--a:${m.w/m.h};--f:${Math.sqrt(m.w/m.h/1.5).toFixed(4)}">${I(i,k)}</div>`).join('');
+ return `<article class="pics"><h1 class="sr">${D[i][0]}</h1>${body}</article>`;
+}
+/* Project pages: set PTEXT / PCLOUD to true to bring back texts and captions / the project's own point cloud */
+const PTEXT=false,PCLOUD=false;
 function det(i){
+ if(!PTEXT)return pics(i);
  const d=D[i],n=(i+1)%D.length,P=PRJ[i];
  if(P)return `<article class="dt"><a class="back" href="#/">Back to overview</a><h2>${d[0]}</h2><div class="intro"><dl class="facts">${P.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl><div class="tx">${P.text.map(t=>`<p>${t}</p>`).join('')}</div></div>${P.secs.map(S=>{const ks=S.rows.flat(),AR=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 1.5v20.8L22.5 12z"/></svg>`;return `<section class="sec sl${S.d?' dr':''}" aria-roledescription="carousel" aria-label="${S.h}"><h3>${S.h}</h3><div class="stg"><div class="sli">${ks.map((k,j)=>{const m=IMG[i][k];return `<img class="${j?'':'on'}" src="${m.u}" width="${m.w}" height="${m.h}" alt="${m.c}" loading="${j?'lazy':'eager'}">`;}).join('')}</div><button class="ar l" type="button" aria-label="Previous image">${AR}</button><button class="ar r" type="button" aria-label="Next image">${AR}</button></div><p class="sc"><span class="cp">${IMG[i][ks[0]].c}</span><span class="cn" aria-live="polite">1 / ${ks.length}</span></p></section>`;}).join('')}<a class="nx" href="#/p/${n}"><span class="mu">Next project</span><br>${D[n][0]}</a></article>`;
  return `<article class="dt"><a class="back" href="#/">Back to overview</a><h2>${d[0]}</h2><p class="meta">${meta(d)}</p><p class="tx">${TX[d[3]]}</p><div class="gal">${IMG[i].map((m,k)=>`<figure style="--sp:${m.w/m.h<.85?3:6}"><div class="fr" style="--ar:${m.w}/${m.h}">${I(i,k)}</div></figure>`).join('')}</div><a class="nx" href="#/p/${n}"><span class="mu">Next project</span><br>${D[n][0]}</a></article>`;
@@ -123,11 +140,12 @@ function route(){
  V.innerHTML=pr?det(+p[1]):home();
  V.classList.remove('in');void V.offsetWidth;V.classList.add('in');
  HL.style.visibility=pr?'visible':'hidden';
- const pc=pr&&PRJ[+p[1]]&&PRJ[+p[1]].cloud;PCU=pc||null;if(pc)loadPC(pc);PHT=pc?-.42:.3;
+ NC=!!pr&&!PCLOUD;cv.style.visibility=NC?'hidden':'';
+ const pc=PCLOUD&&pr&&PRJ[+p[1]]&&PRJ[+p[1]].cloud;PCU=pc||null;if(pc)loadPC(pc);PHT=pc?-.42:.3;
  K=pr?(pc?.55:.4):1;scrollTo(0,0);
 }
 const cv=document.getElementById('g'),c=cv.getContext('2d');
-let K=1,W,H,dpr;
+let K=1,NC=false,W,H,dpr;
 function size(){dpr=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;if(R)draw();}
 /* Point clouds: A = forest scan (forest_day_13mio_clean_3.ply), B = Scan_0_segmented_subsampled.ply, C = screen.ply (frame structure), D = Car_04.ply, E = Staircase.ply (weight 0 = hidden point); all thinned to 250000 points and paired spatially (kd-tree order) so they can morph; int16 x/y/z then uint8 weight, base64 */
 const mk=(s,n)=>{const b=Uint8Array.from(atob(s),ch=>ch.charCodeAt(0)).buffer,sc=1/4000,q=new Int16Array(b,0,n*3),X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n),W=new Float32Array(n),w=new Uint8Array(b,n*6,n);for(let i=0;i<n;i++){X[i]=q[i]*sc;Y[i]=q[n+i]*sc;Z[i]=q[2*n+i]*sc;W[i]=w[i]/255;}return{n,X,Y,Z,W};};
@@ -169,7 +187,7 @@ function draw(ts){
  if(PHT!==null&&!drag){PH+=(PHT-PH)*(R?1:Math.min(1,dt*1.2));if(Math.abs(PHT-PH)<.002){PH=PHT;PHT=null;}}
  if(!R&&CS[0]){const r=mmAt(MT+dt);if(r[1]===0||CS[(r[0]+1)%5])MT+=dt;const q=mmAt(MT);MS=q[0];MM=q[1];if(!CS[MS]){MS=0;MM=0;}}
  {const P=PCU&&PCC[PCU],ok=P&&typeof P==='object';if(ok)PC=P;const tf=ok?1:0;FB+=(tf-FB)*(R?1:Math.min(1,dt*.9));if(!tf&&FB<.002)FB=0;}
- cloud();
+ if(!NC)cloud();
  if(!R)requestAnimationFrame(draw);
 }
 addEventListener('pointerdown',e=>{if(e.button!==0||!e.target.closest('.hero'))return;drag={x:e.clientX,y:e.clientY};vTH=0;PHT=null;document.body.classList.add('drag');});
