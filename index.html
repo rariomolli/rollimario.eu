@@ -41,15 +41,15 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-36px;z-
 .big{margin:0;font-size:clamp(72px,17vw,260px);font-weight:300;letter-spacing:-.04em;line-height:.9}
 .sub{margin:16px 0 0;font-size:clamp(16px,1.8vw,24px);color:var(--mut)}
 /* tiles keep the photo format; all have the same area, --b = width of a 3:2 landscape */
-.stack{--b:min(46vw,620px);--off:12vw;padding:0 calc(2*var(--off)) 18vh 0}
-.pj{display:block;width:calc(var(--b)*var(--f));aspect-ratio:var(--a);margin:0 auto}
+.stack{--b:min(46vw,620px);padding:0 0 18vh calc(var(--pad) + 37px + clamp(24px,15vw,230px))} /* left edge = date in the header */
+.pj{display:block;width:calc(var(--b)*var(--f));aspect-ratio:var(--a)}
 .pj img{display:block;width:100%;height:100%;object-fit:cover}
 .pj:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;position:relative}
 :root[data-mode="dark"] .dr img{filter:invert(1) hue-rotate(180deg)}
 /* project page: --w/--h limit the image size so that the next one is always cut into view */
 .pics{--w:min(62vw,840px);--h:62svh;display:grid;justify-items:center;gap:9svh;padding:14svh 0 19svh}
 .pic img{display:block;width:min(var(--w),calc(var(--h)*var(--a)));height:auto;aspect-ratio:var(--a)}
-@media(max-width:700px){.stack{--b:74vw;--off:5vw}.pics{--w:86vw}}
+@media(max-width:700px){.stack{--b:74vw;padding-left:var(--pad)}.pics{--w:86vw}}
 @media(prefers-reduced-motion:reduce){#view.in{animation:none}}
 body.drag,body.drag *{cursor:grabbing!important;user-select:none}
 </style>
