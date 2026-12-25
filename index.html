@@ -46,12 +46,10 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-36px;z-
 .pj img{display:block;width:100%;height:100%;object-fit:cover}
 .pj:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;position:relative}
 :root[data-mode="dark"] .dr img{filter:invert(1) hue-rotate(180deg)}
-/* project page: one image per screen, --w/--h limit its size */
-.pics{--w:min(74vw,1000px);--h:80svh}
-.pic{height:100svh;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+/* project page: --w/--h limit the image size so that the next one is always cut into view */
+.pics{--w:min(62vw,840px);--h:62svh;display:grid;justify-items:center;gap:9svh;padding:14svh 0 19svh}
 .pic img{display:block;width:min(var(--w),calc(var(--h)*var(--a)));height:auto;aspect-ratio:var(--a)}
-@media(pointer:coarse){html:has(.pics){scroll-snap-type:y mandatory}}
-@media(max-width:700px){.stack{--b:74vw;--off:5vw}.pics{--w:90vw}}
+@media(max-width:700px){.stack{--b:74vw;--off:5vw}.pics{--w:86vw}}
 @media(prefers-reduced-motion:reduce){#view.in{animation:none}}
 body.drag,body.drag *{cursor:grabbing!important;user-select:none}
 </style>
@@ -86,7 +84,7 @@ const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const V=document.getElementById('view'),HL=document.getElementById('hl');
 function route(){
  const p=location.hash.replace(/^#\/?/,'').split('/');
- gl++;glEnd=0;
+ stopGlide();
  const pr=p[0]==='p'&&D[+p[1]];
  V.innerHTML=pr?pics(+p[1]):home();
  V.classList.remove('in');void V.offsetWidth;V.classList.add('in');
@@ -158,27 +156,32 @@ function tick(){const n=new Date(),t=TF.format(n).replace(/\D/g,''),d=DF.format(
  if(d!==ld){ld=d;dtE.textContent=d;}
  if(t!==lt){lt=t;for(let i=0;i<6;i++)dg[i].textContent=t[i];}}
 tick();setInterval(tick,250);
-/* Project page: every scroll gesture (or arrow key) glides to the next image; touch devices use CSS scroll snapping */
-let gl=0,glEnd=0,lastW=0,lastD=0;
-function glide(d){
- const L=[...V.querySelectorAll('.pic')];if(!L.length)return;
- const h=L[0].offsetHeight,y0=scrollY,cur=Math.round((y0-L[0].offsetTop)/h),n=Math.max(0,Math.min(L.length-1,cur+d)),y1=L[0].offsetTop+n*h;
- if(Math.abs(y1-y0)<2)return;
- const T=850,t0=performance.now(),id=++gl;glEnd=t0+T;
- (function f(now){if(id!==gl)return;const t=Math.max(0,Math.min(1,(now-t0)/T)),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;scrollTo(0,y0+(y1-y0)*e);if(t<1)requestAnimationFrame(f);})(t0);
+/* Project page: free native scrolling; once it has come to rest near an image, the page drifts very gently until that image is centred */
+let gl=0,idle=0,held=false,auto=false;
+const stops=()=>{const mx=document.documentElement.scrollHeight-innerHeight;return[...V.querySelectorAll('.pic')].map(a=>{const r=a.getBoundingClientRect();return Math.max(0,Math.min(mx,scrollY+r.top+r.height/2-innerHeight/2));});};
+const near=L=>L.reduce((b,y,i)=>Math.abs(y-scrollY)<Math.abs(L[b]-scrollY)?i:b,0);
+function stopGlide(){gl++;auto=false;clearTimeout(idle);}
+function glideTo(y1,T,ease){
+ const y0=scrollY,t0=performance.now(),id=++gl;auto=true;
+ (function f(now){if(id!==gl)return;const t=Math.max(0,Math.min(1,(now-t0)/T));scrollTo(0,y0+(y1-y0)*ease(t));if(t<1)requestAnimationFrame(f);else setTimeout(()=>{if(id===gl)auto=false;},60);})(t0);
 }
-addEventListener('wheel',e=>{
- if(R||e.ctrlKey||!V.querySelector('.pics')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
- e.preventDefault();
- const now=performance.now(),a=Math.abs(e.deltaY),gap=now-lastW,grow=a>lastD*1.6&&a>12;lastW=now;lastD=a;
- /* one step per gesture: ignore the trackpad's after-roll, accept a new push */
- if(now<glEnd||a<2||!(gap>140||grow||now-glEnd>900))return;
- glide(e.deltaY>0?1:-1);
-},{passive:false});
+const soft=t=>t*t*t*(t*(6*t-15)+10);
+function settle(){
+ if(R||held||auto)return;const L=stops();if(!L.length)return;
+ const y=L[near(L)],d=Math.abs(y-scrollY);
+ if(d>1&&d<innerHeight*.2)glideTo(y,900+d*3,soft);
+}
+addEventListener('scroll',()=>{if(auto||!V.querySelector('.pics'))return;clearTimeout(idle);idle=setTimeout(settle,220);},{passive:true});
+addEventListener('wheel',()=>{if(auto)stopGlide();},{passive:true});
+addEventListener('touchstart',()=>{held=true;stopGlide();},{passive:true});
+for(const t of ['touchend','touchcancel'])addEventListener(t,()=>{held=false;clearTimeout(idle);idle=setTimeout(settle,300);},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){held=true;stopGlide();}});
+addEventListener('pointerup',()=>{held=false;});
 addEventListener('keydown',e=>{
- if(R||e.altKey||e.ctrlKey||e.metaKey||!V.querySelector('.pics')||e.target.closest('button,a')&&e.key===' ')return;
- const d={ArrowDown:1,ArrowRight:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];
- if(d){e.preventDefault();if(performance.now()>=glEnd)glide(d);}
+ if(R||e.altKey||e.ctrlKey||e.metaKey||!V.querySelector('.pics')||e.key===' '&&e.target.closest('button,a'))return;
+ const d={ArrowDown:1,ArrowRight:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(!d)return;
+ e.preventDefault();if(auto)return;
+ const L=stops();glideTo(L[Math.max(0,Math.min(L.length-1,near(L)+d))],1000,soft);
 });
 /* Dark mode toggle */
 const MB=document.getElementById('md');
