@@ -45,53 +45,13 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-36px;z-
 .pj{display:block;width:calc(var(--b)*var(--f));aspect-ratio:var(--a);margin:0 auto}
 .pj img{display:block;width:100%;height:100%;object-fit:cover}
 .pj:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;position:relative}
-.fr>img{display:block;width:100%;height:100%;object-fit:cover}
-.mu{font-size:14px;font-weight:400;color:var(--mut)}
-.dt{max-width:1240px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 96px) var(--pad) 80px}
-.back{color:var(--mut);font-weight:500;text-decoration:none}
-.dt h2{margin:24px 0 8px;font-size:clamp(32px,7.5vw,120px);font-weight:300;letter-spacing:-.035em;line-height:1;overflow-wrap:anywhere}
-.meta{margin:0 0 32px;color:var(--mut);font-weight:500}
-.tx{max-width:62ch;margin:0 0 56px;font-size:17px;line-height:1.6}
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px 6vw;margin:40px 0 88px}
-.facts{margin:0;display:grid;gap:20px;align-content:start}
-.facts dt{color:var(--mut);font-size:14px;font-weight:400}
-.facts dd{margin:2px 0 0;font-size:17px}
-.intro .tx{max-width:66ch;margin:0}
-.intro .tx p{margin:0 0 1.1em}
-.intro .tx p:first-child{font-size:clamp(19px,1.7vw,24px);line-height:1.45;font-weight:300}
-.sec{margin:0 0 88px}
-.sec>h3{margin:0 0 20px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:400;color:var(--mut)}
-.jr{display:flex;align-items:flex-start;gap:clamp(12px,2vw,24px);margin-bottom:clamp(20px,3vw,40px)}
-.jr figure{margin:0;flex:var(--a) 1 0;min-width:0}
-.jr img{display:block;width:100%;height:auto}
 :root[data-mode="dark"] .dr img{filter:invert(1) hue-rotate(180deg)}
-@media(max-width:700px){.intro{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr;gap:16px}.jr{flex-direction:column;width:100%}.jr figure{flex:none;width:100%}}
-.stg{position:relative;aspect-ratio:3/2;max-height:82vh;width:100%}
-.sli{position:absolute;inset:0 64px}
-.sli img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s;cursor:pointer;-webkit-user-select:none;user-select:none}
-.sli img.on{opacity:1}
-.ar{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;background:none;border:0;cursor:pointer;color:var(--ink);line-height:0;display:grid;place-items:center;transition:opacity .2s;z-index:2}
-.ar.l{left:0}.ar.r{right:0}
-.ar:hover{opacity:.5}
-.ar:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
-.ar svg{display:block;width:26px;height:26px;fill:currentColor;transition:opacity .5s}
-.ar.l svg{transform:scaleX(-1)}
-.ar.go svg{opacity:0;transition:none}
-.ar.go.back svg{opacity:1;transition:opacity .35s}
-.dz{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px 0 0 -80px;pointer-events:none}
-.sc{display:flex;justify-content:space-between;gap:16px;margin:10px 64px 0;font-size:14px;color:var(--mut)}
-@media(max-width:700px){.sli{inset:0 40px}.ar{width:40px}.sc{margin:10px 40px 0}.stg{aspect-ratio:4/5;max-height:70vh}}
-.pics{display:grid;justify-items:center;gap:clamp(40px,9vh,96px);padding:calc(env(safe-area-inset-top,0px) + 13vh) 16px 16vh;position:relative;overflow-x:clip}
-.pics .sl{width:min(100%,780px)}
-.pics .stg{max-height:62vh}
-.pic{width:calc(min(38vw,500px)*var(--f));aspect-ratio:var(--a)}
-.pic img{display:block;width:100%;height:100%}
-.gal{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(6,1fr);gap:clamp(12px,2vw,24px)}
-.gal figure{margin:0;grid-column:span var(--sp)}
-.fr{aspect-ratio:var(--ar);overflow:hidden}
-figcaption{margin-top:8px;font-size:14px;font-weight:400;color:var(--mut)}
-.nx{display:block;margin-top:80px;padding-top:20px;border-top:1px solid var(--line);font-size:clamp(24px,4vw,52px);letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration:none}
-@media(max-width:700px){.stack{--b:74vw;--off:5vw}.pic{width:calc(72vw*var(--f))}.pics .stg{aspect-ratio:1}.gal figure{grid-column:span 6}}
+/* project page: one image per screen, --w/--h limit its size */
+.pics{--w:min(74vw,1000px);--h:80svh}
+.pic{height:100svh;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+.pic img{display:block;width:min(var(--w),calc(var(--h)*var(--a)));height:auto;aspect-ratio:var(--a)}
+@media(pointer:coarse){html:has(.pics){scroll-snap-type:y mandatory}}
+@media(max-width:700px){.stack{--b:74vw;--off:5vw}.pics{--w:90vw}}
 @media(prefers-reduced-motion:reduce){#view.in{animation:none}}
 body.drag,body.drag *{cursor:grabbing!important;user-select:none}
 </style>
@@ -108,36 +68,27 @@ body.drag,body.drag *{cursor:grabbing!important;user-select:none}
 const D=[["Transformation of St. Mauritius","Master's thesis","2025","a"],["Thesis","Design","","a"],["Installation","Timber construction","","a"],["Interspace","Model","","a"],["Architectural Photography","Photo series","","f"]];
 /* Bilder je Projekt: s=Bilddaten, w/h=Größe. Erstes Bild = Teaser */
 const IMG={"1":[{"u":"assets/img-01.jpg","w":1594,"h":1600},{"u":"assets/img-02.jpg","w":1083,"h":1600}],"2":[{"u":"assets/img-03.jpg","w":900,"h":1600}],"3":[{"u":"assets/img-04.jpg","w":1600,"h":1600}],"4":[{"u":"assets/img-05.jpg","w":900,"h":1600},{"u":"assets/img-06.jpg","w":900,"h":1600},{"u":"assets/img-07.jpg","w":1600,"h":900},{"u":"assets/img-08.jpg","w":900,"h":1600}]};
-const TX={a:"Sample text: the brief, location and core idea of the design in a few sentences, plus details on programme, floor area and construction.",f:"Sample text: how the series came about, where and when it was shot, plus camera, format and number of images."};
 const PRJ={0:{"facts": [["Type", "Master's thesis"], ["Year", "2025"], ["Location", "Munich Moosach"], ["Category", "Architecture"]], "text": ["The conversion of St. Mauritius in Munich Moosach is guided by the existing buildings. Preserving this exceptional ensemble is the foundation for every intervention in the buildings and on the site.", "Churches are public buildings, and the conversion should keep that open character. Thanks to its acoustic potential, the main nave becomes a concert hall. The whole ensemble is dedicated to sound: the parish hall serves as a side hall, the kindergarten as a music school, the rectory as administration, and the caretaker's house as the home of the concertmaster.", "Where new meets old, a joint is always formed so that the existing structure keeps its space-defining role. The interventions follow a clear material concept: a technical steel structure clad with textile elements to meet acoustic requirements. Steel deliberately forms a filigree contrast to the concrete of the ensemble. These opposites create distinct interfaces and new spatial qualities that reinterpret the existing and bring past and present into harmony.", "The new building derives from the existing structure, the material concept and the needs of the music students. It is raised up, lifts itself over the existing wall and forms a clear joint between old and new. Built as a steel skeleton, it looks technoid from the outside and contrasts with the existing buildings. Inside, wood and textile provide warmth and good acoustics. The rooms are set into the skeleton as decoupled boxes, so that making music is possible at any time of day.", "As is typical for a student residence, small private rooms face generous communal areas. A raised ceiling in the central common room creates a special spatial quality and picks up the free, contemplative handling of space known from churches."], "secs": [{"h": "Model photographs", "rows": [[0], [1, 2, 3], [4]]}, {"h": "Drawings", "d": 1, "rows": [[5], [6], [7], [8], [9, 10], [11]]}]}};
 PRJ[0].cloud='p/st-mauritius/church.bin';
 IMG[0]=[{"u": "p/st-mauritius/concert-hall.jpg", "w": 2400, "h": 1600, "c": "Concert hall (former nave)"}, {"u": "p/st-mauritius/facade.jpg", "w": 1600, "h": 2400, "c": "Facade of the new building"}, {"u": "p/st-mauritius/bedroom.jpg", "w": 1570, "h": 2400, "c": "Bedroom"}, {"u": "p/st-mauritius/interspace.jpg", "w": 2400, "h": 2400, "c": "The gap between old and new"}, {"u": "p/st-mauritius/living-room.jpg", "w": 2400, "h": 1600, "c": "Common room"}, {"u": "p/st-mauritius/00-site-plan.jpg", "w": 2000, "h": 1414, "c": "Site plan"}, {"u": "p/st-mauritius/01-section-dormitory.jpg", "w": 3000, "h": 2121, "c": "Section, student residence"}, {"u": "p/st-mauritius/02-masterplan.jpg", "w": 3000, "h": 2025, "c": "Master plan"}, {"u": "p/st-mauritius/03-section-church.jpg", "w": 3000, "h": 2121, "c": "Section, church"}, {"u": "p/st-mauritius/04-floor-plan-1.jpg", "w": 3000, "h": 2121, "c": "Floor plan 1"}, {"u": "p/st-mauritius/05-floor-plan-2.jpg", "w": 3000, "h": 2121, "c": "Floor plan 2"}, {"u": "p/st-mauritius/06-concept-sketch.jpg", "w": 3000, "h": 2250, "c": "Concept sketch"}];
 IMG[4].unshift(IMG[4].splice(2,1)[0]);
 const I=(i,k)=>{const m=IMG[i][k];return `<img src="${m.s||m.u}" width="${m.w}" height="${m.h}" alt="${m.c||D[i][0]}"${k&&m.u?' loading="lazy"':''}>`;};
-const meta=d=>d[1]+(d[2]?', '+d[2]:'');
 function home(){
  return `<section class="hero"><h1 class="sr">Mario, Architecture and Photography</h1></section><div class="stack">${D.map((d,i)=>{const m=IMG[i][0],a=m.w/m.h;return `<a class="pj" style="--a:${a};--f:${Math.sqrt(a/1.5).toFixed(4)}" href="#/p/${i}" aria-label="${d[0]}">${I(i,0)}</a>`;}).join('')}</div>`;
 }
+/* Project page: all images and drawings of a project below each other. Texts stay stored in PRJ but are not shown for now; PCLOUD=true brings back the project's own point cloud */
+const PCLOUD=false;
 function pics(i){
- const P=PRJ[i],AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 1.5v20.8L22.5 12z"/></svg>',M=IMG[i];
- const body=P?P.secs.map(S=>{const ks=S.rows.flat();return `<section class="sl${S.d?' dr':''}" aria-roledescription="carousel" aria-label="${S.h}"><div class="stg"><div class="sli">${ks.map((k,j)=>`<img class="${j?'':'on'}" src="${M[k].u}" width="${M[k].w}" height="${M[k].h}" alt="${M[k].c}" loading="${j?'lazy':'eager'}">`).join('')}</div><button class="ar l" type="button" aria-label="Previous image">${AR}</button><button class="ar r" type="button" aria-label="Next image">${AR}</button></div><p class="sr"><span class="cp">${M[ks[0]].c}</span> <span class="cn" aria-live="polite">1 / ${ks.length}</span></p></section>`;}).join('')
-  :M.map((m,k)=>`<div class="pic" style="--a:${m.w/m.h};--f:${Math.sqrt(m.w/m.h/1.5).toFixed(4)}">${I(i,k)}</div>`).join('');
- return `<article class="pics"><h1 class="sr">${D[i][0]}</h1>${body}</article>`;
-}
-/* Project pages: set PTEXT / PCLOUD to true to bring back texts and captions / the project's own point cloud */
-const PTEXT=false,PCLOUD=false;
-function det(i){
- if(!PTEXT)return pics(i);
- const d=D[i],n=(i+1)%D.length,P=PRJ[i];
- if(P)return `<article class="dt"><a class="back" href="#/">Back to overview</a><h2>${d[0]}</h2><div class="intro"><dl class="facts">${P.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl><div class="tx">${P.text.map(t=>`<p>${t}</p>`).join('')}</div></div>${P.secs.map(S=>{const ks=S.rows.flat(),AR=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 1.5v20.8L22.5 12z"/></svg>`;return `<section class="sec sl${S.d?' dr':''}" aria-roledescription="carousel" aria-label="${S.h}"><h3>${S.h}</h3><div class="stg"><div class="sli">${ks.map((k,j)=>{const m=IMG[i][k];return `<img class="${j?'':'on'}" src="${m.u}" width="${m.w}" height="${m.h}" alt="${m.c}" loading="${j?'lazy':'eager'}">`;}).join('')}</div><button class="ar l" type="button" aria-label="Previous image">${AR}</button><button class="ar r" type="button" aria-label="Next image">${AR}</button></div><p class="sc"><span class="cp">${IMG[i][ks[0]].c}</span><span class="cn" aria-live="polite">1 / ${ks.length}</span></p></section>`;}).join('')}<a class="nx" href="#/p/${n}"><span class="mu">Next project</span><br>${D[n][0]}</a></article>`;
- return `<article class="dt"><a class="back" href="#/">Back to overview</a><h2>${d[0]}</h2><p class="meta">${meta(d)}</p><p class="tx">${TX[d[3]]}</p><div class="gal">${IMG[i].map((m,k)=>`<figure style="--sp:${m.w/m.h<.85?3:6}"><div class="fr" style="--ar:${m.w}/${m.h}">${I(i,k)}</div></figure>`).join('')}</div><a class="nx" href="#/p/${n}"><span class="mu">Next project</span><br>${D[n][0]}</a></article>`;
+ const P=PRJ[i],dr=new Set(P?P.secs.filter(S=>S.d).flatMap(S=>S.rows.flat()):[]);
+ return `<article class="pics"><h1 class="sr">${D[i][0]}</h1>${IMG[i].map((m,k)=>`<div class="pic${dr.has(k)?' dr':''}" style="--a:${m.w/m.h}">${I(i,k)}</div>`).join('')}</article>`;
 }
 const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const V=document.getElementById('view'),HL=document.getElementById('hl');
 function route(){
  const p=location.hash.replace(/^#\/?/,'').split('/');
+ gl++;glEnd=0;
  const pr=p[0]==='p'&&D[+p[1]];
- V.innerHTML=pr?det(+p[1]):home();
+ V.innerHTML=pr?pics(+p[1]):home();
  V.classList.remove('in');void V.offsetWidth;V.classList.add('in');
  HL.style.visibility=pr?'visible':'hidden';
  NC=!!pr&&!PCLOUD;cv.style.visibility=NC?'hidden':'';
@@ -207,48 +158,27 @@ function tick(){const n=new Date(),t=TF.format(n).replace(/\D/g,''),d=DF.format(
  if(d!==ld){ld=d;dtE.textContent=d;}
  if(t!==lt){lt=t;for(let i=0;i<6;i++)dg[i].textContent=t[i];}}
 tick();setInterval(tick,250);
-/* Image carousels (project pages): arrows are play-style triangles that dissolve into points when pressed */
-function dissolve(btn,dir){
- const sv=btn.querySelector('svg');
- if(R){return;}
- let cv=btn.querySelector('canvas');
- if(!cv){cv=document.createElement('canvas');cv.className='dz';btn.appendChild(cv);}
- const dp=Math.min(devicePixelRatio||1,2),S=160*dp;cv.width=S;cv.height=S;
- const x=cv.getContext('2d'),col=getComputedStyle(btn).color,k=26/24*dp,N=120,A=[[4.5,1.5],[4.5,22.3],[22.5,12]],P=[];
- for(let i=0;i<N;i++){let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v;}
-  const px=A[0][0]+u*(A[1][0]-A[0][0])+v*(A[2][0]-A[0][0]),py=A[0][1]+u*(A[1][1]-A[0][1])+v*(A[2][1]-A[0][1]),
-  hx=(px-12)*k*(dir<0?-1:1),hy=(py-12)*k,a=Math.random()*6.283,r=(14+Math.random()*34)*dp;
-  P.push({hx,hy,tx:hx+Math.cos(a)*r+dir*8*dp*Math.random(),ty:hy+Math.sin(a)*r,s:(.7+Math.random()*1.1)*dp});}
- btn._t=(btn._t||0)+1;const id=btn._t;btn.classList.add('go');btn.classList.remove('back');
- const t0=performance.now(),T=950,e=t=>t*t*(3-2*t);
- (function f(now){
-  if(btn._t!==id)return;
-  const t=Math.min(1,(now-t0)/T);let m;
-  if(t<.45)m=e(t/.45);else if(t<.55)m=1;else m=1-e((t-.55)/.45);
-  x.clearRect(0,0,S,S);x.fillStyle=col;x.globalAlpha=1;
-  for(const p of P){x.fillRect(S/2+p.hx+(p.tx-p.hx)*m,S/2+p.hy+(p.ty-p.hy)*m,p.s,p.s);}
-  if(t>.9&&!btn.classList.contains('back'))btn.classList.add('back');
-  if(t<1)requestAnimationFrame(f);else{x.clearRect(0,0,S,S);btn.classList.remove('go','back');}
- })(t0);
+/* Project page: every scroll gesture (or arrow key) glides to the next image; touch devices use CSS scroll snapping */
+let gl=0,glEnd=0,lastW=0,lastD=0;
+function glide(d){
+ const L=[...V.querySelectorAll('.pic')];if(!L.length)return;
+ const h=L[0].offsetHeight,y0=scrollY,cur=Math.round((y0-L[0].offsetTop)/h),n=Math.max(0,Math.min(L.length-1,cur+d)),y1=L[0].offsetTop+n*h;
+ if(Math.abs(y1-y0)<2)return;
+ const T=850,t0=performance.now(),id=++gl;glEnd=t0+T;
+ (function f(now){if(id!==gl)return;const t=Math.max(0,Math.min(1,(now-t0)/T)),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;scrollTo(0,y0+(y1-y0)*e);if(t<1)requestAnimationFrame(f);})(t0);
 }
-function slGo(sl,d,btn){
- const im=[...sl.querySelectorAll('.sli img')],n=im.length;let c=im.findIndex(i=>i.classList.contains('on'));
- im[c].classList.remove('on');c=(c+d+n)%n;im[c].classList.add('on');im[(c+1)%n].loading='eager';im[(c+n-1)%n].loading='eager';
- sl.querySelector('.cn').textContent=(c+1)+' / '+n;sl.querySelector('.cp').textContent=im[c].alt;
- dissolve(btn||sl.querySelector(d<0?'.ar.l':'.ar.r'),d);
-}
-let slX=null;
-V.addEventListener('click',e=>{
- const b=e.target.closest('.ar');if(b){slGo(b.closest('.sl'),b.classList.contains('l')?-1:1,b);return;}
- const im=e.target.closest('.sli img');if(im){const sl=im.closest('.sl'),r=im.getBoundingClientRect();slGo(sl,e.clientX<r.left+r.width*.35?-1:1);}
-});
-V.addEventListener('pointerdown',e=>{slX=e.pointerType==='touch'&&e.target.closest('.sli')?e.clientX:null;});
-V.addEventListener('pointerup',e=>{if(slX===null)return;const dx=e.clientX-slX,sl=e.target.closest('.sl');slX=null;if(sl&&Math.abs(dx)>45){e.preventDefault();slGo(sl,dx<0?1:-1);}});
+addEventListener('wheel',e=>{
+ if(R||e.ctrlKey||!V.querySelector('.pics')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ e.preventDefault();
+ const now=performance.now(),a=Math.abs(e.deltaY),gap=now-lastW,grow=a>lastD*1.6&&a>12;lastW=now;lastD=a;
+ /* one step per gesture: ignore the trackpad's after-roll, accept a new push */
+ if(now<glEnd||a<2||!(gap>140||grow||now-glEnd>900))return;
+ glide(e.deltaY>0?1:-1);
+},{passive:false});
 addEventListener('keydown',e=>{
- if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;
- const L=[...V.querySelectorAll('.sl')];if(!L.length)return;const mid=innerHeight/2;let best=null,bd=1e9;
- L.forEach(sl=>{const r=sl.getBoundingClientRect(),d=mid<r.top?r.top-mid:mid>r.bottom?mid-r.bottom:0;if(d<bd){bd=d;best=sl;}});
- if(best&&bd<innerHeight*.6){e.preventDefault();slGo(best,e.key==='ArrowLeft'?-1:1);}
+ if(R||e.altKey||e.ctrlKey||e.metaKey||!V.querySelector('.pics')||e.target.closest('button,a')&&e.key===' ')return;
+ const d={ArrowDown:1,ArrowRight:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];
+ if(d){e.preventDefault();if(performance.now()>=glEnd)glide(d);}
 });
 /* Dark mode toggle */
 const MB=document.getElementById('md');
