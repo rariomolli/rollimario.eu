@@ -38,7 +38,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-36px;z-
 .big{margin:0;font-size:clamp(72px,17vw,260px);font-weight:300;letter-spacing:-.04em;line-height:.9}
 .sub{margin:16px 0 0;font-size:clamp(16px,1.8vw,24px);color:var(--mut)}
 /* tiles keep the photo format; all have the same area, --b = width of a 3:2 landscape */
-.stack{--b:min(46vw,620px);padding:0 0 18vh}
+.stack{--b:min(46vw,620px);--off:12vw;padding:0 calc(2*var(--off)) 18vh 0}
 .pj{display:block;width:calc(var(--b)*var(--f));aspect-ratio:var(--a);margin:0 auto}
 .pj img{display:block;width:100%;height:100%;object-fit:cover}
 .pj:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;position:relative}
@@ -83,7 +83,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-36px;z-
 .fr{aspect-ratio:var(--ar);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 figcaption{margin-top:8px;font-size:14px;font-weight:400;color:var(--mut)}
 .nx{display:block;margin-top:80px;padding-top:20px;border-top:1px solid var(--line);font-size:clamp(24px,4vw,52px);letter-spacing:-.025em;overflow-wrap:anywhere;text-decoration:none}
-@media(max-width:700px){.stack{--b:84vw}.gal figure{grid-column:span 6}}
+@media(max-width:700px){.stack{--b:74vw;--off:5vw}.gal figure{grid-column:span 6}}
 @media(prefers-reduced-motion:reduce){#view.in{animation:none}}
 body.drag,body.drag *{cursor:grabbing!important;user-select:none}
 </style>
